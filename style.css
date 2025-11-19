@@ -1,0 +1,160 @@
+/* ===========================
+   Global Styles
+=========================== */
+body {
+    /* Set background to a soft, light color */
+    background-color: #e9eff5; 
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+/* ===========================
+   Game Container
+=========================== */
+.game-container {
+    /* Use a card-like design */
+    width: 90%;
+    max-width: 450px;
+    padding: 30px;
+    background-color: #ffffff;
+    border-radius: 15px;
+    /* Clean, noticeable shadow for depth */
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1); 
+    text-align: center;
+}
+
+/* ===========================
+   Headings and Instructions
+=========================== */
+h1 {
+    /* A primary color for the title */
+    color: #4a90e2; 
+    font-size: 2.2rem;
+    margin-bottom: 0.5rem;
+}
+
+.instructions {
+    color: #555;
+    font-size: 1.1rem;
+    margin-bottom: 25px;
+}
+
+.instructions strong {
+    color: #4a90e2;
+}
+
+/* ===========================
+   Input Section
+=========================== */
+.input-section {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+#guessInput {
+    padding: 12px 15px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    width: 65%;
+    font-size: 1.1rem;
+    transition: border-color 0.3s;
+}
+
+#guessInput:focus {
+    /* Highlight input when focused */
+    border-color: #4a90e2; 
+    outline: none;
+}
+
+/* ===========================
+   Buttons
+=========================== */
+#guessBtn,
+.reset-btn {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.1s;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+#guessBtn {
+    /* Primary Action Color */
+    background-color: #5cb85c; 
+    color: white;
+    flex-grow: 1; /* Allow it to take up remaining space */
+}
+
+#guessBtn:hover {
+    background-color: #4cae4c;
+}
+
+#guessBtn:disabled {
+    background-color: #aaa;
+    cursor: not-allowed;
+}
+
+.reset-btn {
+    /* Secondary/Alert Color */
+    background-color: #f0ad4e; 
+    color: white;
+    margin-top: 15px;
+    width: 100%;
+}
+
+.reset-btn:hover {
+    background-color: #ec971f;
+}
+
+/* ===========================
+   Feedback and Attempts
+=========================== */
+#feedback {
+    margin: 20px 0;
+    font-size: 1.3rem;
+    font-weight: 600;
+    min-height: 1.3rem; /* Prevents layout shift when text appears */
+}
+
+.attempts {
+    font-size: 1rem;
+    color: #777;
+    margin-bottom: 15px;
+}
+
+#attemptCount {
+    font-weight: bold;
+    color: #4a90e2;
+}
+
+/* ===========================
+   Greeting and Email Link
+=========================== */
+#greeting {
+    margin-top: 20px;
+    font-style: italic;
+    color: #777;
+}
+
+#contactEmail {
+    display: inline-block;
+    margin-top: 10px;
+    color: #4a90e2;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: color 0.3s;
+}
+
+#contactEmail:hover {
+    color: #2e6da4;
+    text-decoration: underline;
+}
