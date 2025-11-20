@@ -103,15 +103,3 @@ guessInput.addEventListener('keydown', (event) => {
     }
 });
 
-
-/*
-// ===========================
-// 3. Removed Irrelevant Code
-// ===========================
-// The following code was removed because the HTML does not contain these elements:
-// 
-// // Removed: Add hover effect message for skills ('.skill' elements)
-// const skills = document.querySelectorAll(".skill"); 
-// // Removed: Simple alert when clicking email button or link ('#contactEmail' element)
-// const contactEmail = document.getElementById("contactEmail"); 
-*/
