@@ -1,160 +1,193 @@
+/* Define the new, modern font */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap');
+
+/* Define the primary colors */
+:root {
+    --ash-color: #c0c0c0; /* A light, soft grey for most text */
+    --ash-darker: #a0a0a0; /* A slightly darker ash for less important text */
+    --neon-green: #00ff88; /* Accent color for buttons/focus */
+    --heading-color: #ffffff; /* White for the main title */
+}
+
 /* ===========================
-   Global Styles
+GLOBAL STYLES
 =========================== */
+
 body {
-    /* Set background to a soft, light color */
-    background-color: #e9eff5; 
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    font-family: 'Roboto', sans-serif;
+    
+    /* Fullscreen background image - ***PLACE YOUR IMAGE URL HERE*** */
+    /* Note: I cannot use the image from your screenshot, please ensure this URL is set */
+    background: url('abdul\ .png') 
+        no-repeat center center/cover; 
+
     display: flex;
     justify-content: center;
     align-items: center;
     min-height: 100vh;
-    margin: 0;
-}
 
+    backdrop-filter: blur(10px) brightness(0.7); 
+    background-color: #1a1a1a; 
+}
 /* ===========================
-   Game Container
+GAME CONTAINER 
 =========================== */
+
 .game-container {
-    /* Use a card-like design */
     width: 90%;
-    max-width: 450px;
-    padding: 30px;
-    background-color: #ffffff;
-    border-radius: 15px;
-    /* Clean, noticeable shadow for depth */
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1); 
+    max-width: 400px; 
+    padding: 35px;
+    
+    background: rgba(10, 10, 10, 0.85); 
+    border: 1px solid rgba(255, 255, 255, 0.08); 
+    border-radius: 20px; 
+
+    box-shadow: 0 8px 30px rgba(0, 255, 127, 0.15), 0 0 0 1px rgba(0, 255, 127, 0.05); 
     text-align: center;
-}
+    color: var(--ash-color); /* Main body text color changed to ASH */
 
+    backdrop-filter: blur(15px); 
+}
 /* ===========================
-   Headings and Instructions
+HEADINGS & TEXT 
 =========================== */
+
 h1 {
-    /* A primary color for the title */
-    color: #4a90e2; 
-    font-size: 2.2rem;
+    font-size: 2.5rem; 
     margin-bottom: 0.5rem;
+    color: var(--heading-color); /* Changed to WHITE */
+    font-weight: 700;
+    letter-spacing: 1px;
 }
-
 .instructions {
-    color: #555;
-    font-size: 1.1rem;
-    margin-bottom: 25px;
+    font-size: 1rem;
+    margin-bottom: 30px; 
+    color: var(--ash-color); /* Instructions text changed to ASH */
+    font-weight: 300; 
 }
-
 .instructions strong {
-    color: #4a90e2;
+    color: var(--ash-color); /* Strong text changed to ASH */
 }
-
 /* ===========================
-   Input Section
+INPUT SECTION
 =========================== */
+
 .input-section {
     display: flex;
+    gap: 15px;
     justify-content: space-between;
-    gap: 10px;
-    margin-bottom: 20px;
+    margin-bottom: 25px;
 }
-
 #guessInput {
-    padding: 12px 15px;
-    border: 2px solid #ddd;
-    border-radius: 8px;
     width: 65%;
+    padding: 14px 18px;
+    border-radius: 10px;
+    
+    border: 2px solid rgba(0, 255, 127, 0.2); 
+    background: rgba(255, 255, 255, 0.05); 
+    color: var(--ash-color); /* Input text is ASH */
+    
     font-size: 1.1rem;
-    transition: border-color 0.3s;
+    transition: 0.3s;
 }
-
+#guessInput::placeholder {
+    color: var(--ash-darker); /* Placeholder is darker ash */
+}
 #guessInput:focus {
-    /* Highlight input when focused */
-    border-color: #4a90e2; 
+    border-color: var(--neon-green); 
+    box-shadow: 0 0 10px rgba(0, 255, 127, 0.6);
     outline: none;
+    background: rgba(255, 255, 255, 0.1);
 }
-
 /* ===========================
-   Buttons
+BUTTONS 
 =========================== */
+
 #guessBtn,
 .reset-btn {
-    padding: 12px 20px;
+    padding: 14px 25px;
     border: none;
-    border-radius: 8px;
-    font-weight: bold;
+    border-radius: 10px;
     font-size: 1rem;
+    font-weight: 700;
     cursor: pointer;
-    transition: background-color 0.3s, transform 0.1s;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    transition: 0.3s ease-in-out;
 }
+/* Main button: Neon Green Theme (remains accent color) */
 
 #guessBtn {
-    /* Primary Action Color */
-    background-color: #5cb85c; 
-    color: white;
-    flex-grow: 1; /* Allow it to take up remaining space */
+    background: var(--neon-green); 
+    color: #1a1a1a; 
+    flex-grow: 1;
+    box-shadow: 0 4px 15px rgba(0, 255, 127, 0.4);
 }
-
 #guessBtn:hover {
-    background-color: #4cae4c;
+    background: #00cc66; 
+    box-shadow: 0 6px 20px rgba(0, 255, 127, 0.6);
 }
+/* Disabled */
 
 #guessBtn:disabled {
-    background-color: #aaa;
+    background: #444;
+    color: #888;
     cursor: not-allowed;
+    box-shadow: none;
 }
+/* Reset button: Outline Dark (Text color remains NEON for clear action) */
 
 .reset-btn {
-    /* Secondary/Alert Color */
-    background-color: #f0ad4e; 
-    color: white;
-    margin-top: 15px;
     width: 100%;
-}
-
-.reset-btn:hover {
-    background-color: #ec971f;
-}
-
-/* ===========================
-   Feedback and Attempts
-=========================== */
-#feedback {
-    margin: 20px 0;
-    font-size: 1.3rem;
-    font-weight: 600;
-    min-height: 1.3rem; /* Prevents layout shift when text appears */
-}
-
-.attempts {
-    font-size: 1rem;
-    color: #777;
-    margin-bottom: 15px;
-}
-
-#attemptCount {
-    font-weight: bold;
-    color: #4a90e2;
-}
-
-/* ===========================
-   Greeting and Email Link
-=========================== */
-#greeting {
     margin-top: 20px;
+    background: transparent; 
+    color: var(--neon-green); 
+    border: 1px solid var(--neon-green); 
+}
+.reset-btn:hover {
+    background: rgba(0, 255, 127, 0.1); 
+    color: white;
+}
+/* ===========================
+FEEDBACK & ATTEMPTS
+=========================== */
+
+#feedback {
+    margin: 25px 0;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #ffd700; /* Feedback stays Gold/Yellow for high visibility on guess outcome */
+    text-shadow: 0 0 5px rgba(255, 215, 0, 0.5);
+}
+.attempts {
+    font-size: 1.0rem;
+    margin-bottom: 20px;
+    color: var(--ash-color); /* Attempts label changed to ASH */
+}
+#attemptCount {
+    font-weight: 700;
+    color: var(--ash-color); /* Attempt count changed to ASH */
+    font-size: 1.1rem;
+}
+/* ===========================
+FOOTER AREA
+=========================== */
+
+#greeting {
+    margin-top: 25px;
     font-style: italic;
-    color: #777;
+    color: var(--ash-color); /* Greeting text changed to ASH */
+    font-weight: 300;
 }
-
 #contactEmail {
-    display: inline-block;
     margin-top: 10px;
-    color: #4a90e2;
-    text-decoration: none;
+    display: inline-block;
+    color: var(--ash-color); /* Email link text changed to ASH */
     font-size: 0.9rem;
-    transition: color 0.3s;
+    text-decoration: underline; /* Added underline for better contrast with Ash */
+    transition: 0.3s;
 }
-
 #contactEmail:hover {
-    color: #2e6da4;
-    text-decoration: underline;
+    text-decoration: none;
+    color: white; /* Hover turns white */
 }
